@@ -1,6 +1,6 @@
 # cheapGPT
 
-![tests](https://github.com/OWNER/REPO/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/likaldotto/mtig_2026_b4_g3_m3/REPO/actions/workflows/tests.yml/badge.svg)
 
 ## 1. De la Misión 2 a la Misión 3
 
