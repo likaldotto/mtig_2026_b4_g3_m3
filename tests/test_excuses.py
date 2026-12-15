@@ -73,3 +73,26 @@ def test_numbers_and_most_affected_service():
     assert service.generate(ana, "chat", "leve", 0).number == 2
     service.generate(ana, "planes", "grave", 1)
     assert service.most_affected_service() == "planes"
+
+def test_repeat_customer_gets_extra_compensation():
+    service = ExcuseService()
+    customer = Customer(name="Ana", plan="gratis", months_as_customer=5)
+
+    first = service.generate(customer, "chat", "leve", 0)
+    second = service.generate(customer, "planes", "grave", 1)
+
+    assert first.compensation == "un sticker de cheapGPT"
+    assert second.compensation == (
+        "un sticker de cheapGPT (y otro mas, por cliente reincidente)"
+    )
+
+def test_different_customer_does_not_get_extra_compensation():
+    service = ExcuseService()
+
+    ana = Customer(name="Ana", plan="gratis", months_as_customer=5)
+    pedro = Customer(name="Pedro", plan="gratis", months_as_customer=5)
+
+    service.generate(ana, "chat", "leve", 0)
+    excuse = service.generate(pedro, "planes", "leve", 0)
+
+    assert excuse.compensation == "un sticker de cheapGPT"
