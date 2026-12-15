@@ -73,3 +73,19 @@ def test_numbers_and_most_affected_service():
     assert service.generate(ana, "chat", "leve", 0).number == 2
     service.generate(ana, "planes", "grave", 1)
     assert service.most_affected_service() == "planes"
+
+
+@pytest.mark.parametrize(
+    "days_down, compensation",
+    [
+        (8, "un sticker de cheapGPT + un mes de descuento"),  # más de una semana: con descuento
+        (7, "un sticker de cheapGPT"),  # 7 días exactos: como antes
+    ],
+)
+def test_long_outage_adds_discount(days_down, compensation):
+    assert _generate("gratis", 0, "chat", "leve", days_down).compensation == compensation
+
+
+def test_long_outage_appears_in_excuse_text():
+    excuse = _generate("gratis", 0, "chat", "leve", 8)
+    assert excuse.text.endswith("Compensacion: un sticker de cheapGPT + un mes de descuento.")
