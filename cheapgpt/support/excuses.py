@@ -116,7 +116,7 @@ class ExcuseService:
             raise ValueError(f"Plan invalido: {customer.plan}")
         if severity not in BASE_REPAIR_DAYS:
             raise ValueError(f"Gravedad invalida: {severity}")
-            
+
         outage = Outage(service, severity, days_down)
         compensation = customer.compensation()
         if days_down > 7:
