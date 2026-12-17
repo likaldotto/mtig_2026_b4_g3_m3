@@ -124,6 +124,12 @@ class ExcuseService:
 
         outage = Outage(service, severity, days_down)
         reincidente = self.has_previous_excuse(customer.name)
+        compensation = customer.compensation()
+        if reincidente:
+            compensation += " (y otro mas, por cliente reincidente)"
+        if severity == "apocaliptica":
+            compensation += " (x2, por apocalipsis)"
+
         self._counter += 1
         excuse = Excuse(
             number=self._counter,
@@ -134,10 +140,7 @@ class ExcuseService:
             days_down=days_down,
             reason=outage.reason(),
             repair_days=outage.repair_days() * customer.patience_factor(),
-            compensation=(
-                customer.compensation()
-                + (" (y otro mas, por cliente reincidente)" if reincidente else "")
-            ),
+            compensation=compensation,
         )
         self._history.append(excuse)
-        return excuse
+        return excuse      
