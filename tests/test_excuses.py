@@ -48,6 +48,9 @@ def test_repair_days(plan, months, service, severity, days_down, repair_days):
 def test_compensation(plan, months, compensation):
     assert _generate(plan, months, "chat", "leve", 0).compensation == compensation
 
+def test_apocalyptic_outage_doubles_compensation():
+    excuse = _generate("gratis", 0, "chat", "apocaliptica", 2)
+    assert excuse.compensation == "un sticker de cheapGPT (x2, por apocalipsis)"
 
 @pytest.mark.parametrize(
     "plan, service, severity, days_down",
@@ -74,6 +77,7 @@ def test_numbers_and_most_affected_service():
     service.generate(ana, "planes", "grave", 1)
     assert service.most_affected_service() == "planes"
 
+<<<<<<< HEAD
 
 @pytest.mark.parametrize(
     "days_down, compensation",
@@ -89,3 +93,27 @@ def test_long_outage_adds_discount(days_down, compensation):
 def test_long_outage_appears_in_excuse_text():
     excuse = _generate("gratis", 0, "chat", "leve", 8)
     assert excuse.text.endswith("Compensacion: un sticker de cheapGPT + un mes de descuento.")
+=======
+def test_repeat_customer_gets_extra_compensation():
+    service = ExcuseService()
+    customer = Customer(name="Ana", plan="gratis", months_as_customer=5)
+
+    first = service.generate(customer, "chat", "leve", 0)
+    second = service.generate(customer, "planes", "grave", 1)
+
+    assert first.compensation == "un sticker de cheapGPT"
+    assert second.compensation == (
+        "un sticker de cheapGPT (y otro mas, por cliente reincidente)"
+    )
+
+def test_different_customer_does_not_get_extra_compensation():
+    service = ExcuseService()
+
+    ana = Customer(name="Ana", plan="gratis", months_as_customer=5)
+    pedro = Customer(name="Pedro", plan="gratis", months_as_customer=5)
+
+    service.generate(ana, "chat", "leve", 0)
+    excuse = service.generate(pedro, "planes", "leve", 0)
+
+    assert excuse.compensation == "un sticker de cheapGPT"
+>>>>>>> 7fa4581dfe516e14d5ca2a5ef24c355e0822cc36
