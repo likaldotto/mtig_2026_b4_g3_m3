@@ -48,6 +48,9 @@ def test_repair_days(plan, months, service, severity, days_down, repair_days):
 def test_compensation(plan, months, compensation):
     assert _generate(plan, months, "chat", "leve", 0).compensation == compensation
 
+def test_apocalyptic_outage_doubles_compensation():
+    excuse = _generate("gratis", 0, "chat", "apocaliptica", 2)
+    assert excuse.compensation == "un sticker de cheapGPT (x2, por apocalipsis)"
 
 @pytest.mark.parametrize(
     "plan, service, severity, days_down",

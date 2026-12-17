@@ -118,6 +118,9 @@ class ExcuseService:
             raise ValueError(f"Gravedad invalida: {severity}")
 
         outage = Outage(service, severity, days_down)
+        compensation = customer.compensation()
+        if severity == "apocaliptica":
+            compensation += " (x2, por apocalipsis)"
         self._counter += 1
         excuse = Excuse(
             number=self._counter,
@@ -128,7 +131,7 @@ class ExcuseService:
             days_down=days_down,
             reason=outage.reason(),
             repair_days=outage.repair_days() * customer.patience_factor(),
-            compensation=customer.compensation(),
+            compensation=compensation,
         )
         self._history.append(excuse)
         return excuse
