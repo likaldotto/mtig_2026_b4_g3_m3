@@ -106,6 +106,11 @@ class ExcuseService:
         for excuse in self._history:
             counts[excuse.service] += 1
         return max(counts, key=counts.get)
+    def has_previous_excuse(self, customer_name: str) -> bool:
+        return any(
+            excuse.customer_name == customer_name
+            for excuse in self._history
+        )
 
     def generate(self, customer: Customer, service: str, severity: str, days_down: int) -> Excuse:
         if service not in SERVICE_LABELS:
@@ -118,9 +123,13 @@ class ExcuseService:
             raise ValueError(f"Gravedad invalida: {severity}")
 
         outage = Outage(service, severity, days_down)
+        reincidente = self.has_previous_excuse(customer.name)
         compensation = customer.compensation()
+        if reincidente:
+            compensation += " (y otro mas, por cliente reincidente)"
         if severity == "apocaliptica":
             compensation += " (x2, por apocalipsis)"
+
         self._counter += 1
         excuse = Excuse(
             number=self._counter,
@@ -134,4 +143,4 @@ class ExcuseService:
             compensation=compensation,
         )
         self._history.append(excuse)
-        return excuse
+        return excuse      
